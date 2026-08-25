@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>65 Street Shop | Официальный магазин</title>
+
+<style>
+:root {
+  --cream:#D8C7AA;
+  --cream-light:#E8DCC7;
+  --brown:#493229;
+  --brown-dark:#2A1C17;
+  --brown-deep:#19110F;
+  --black:#0E0D0C;
+  --white:#F8F4EC;
+  --gold:#B89555;
+  --gold-light:#D5B76F;
+  --muted:#AFA092;
+  --border:rgba(184,149,85,0.55);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  min-height:100vh;
+  color:var(--white);
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  background:linear-gradient(135deg,#D8C7AA 0%,#B79D7C 30%,#6A4A3A 65%,#2A1C17 100%);
+  background-attachment:fixed;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(25,17,15,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  min-height:70px;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  color:var(--white);
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.logo span{color:var(--gold-light)}
+
+.nav-links{display:flex;gap:25px}
+
+.nav-links a{
+  color:var(--white);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+
+.nav-links a:hover{color:var(--gold-light)}
+
+.hero{
+  max-width:1200px;
+  margin:auto;
+  padding:100px 20px 90px;
+  text-align:center;
+}
+
+.hero-small{
+  color:var(--gold-light);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  color:var(--white);
+  font-size:clamp(42px,8vw,90px);
+  line-height:.95;
+  font-weight:900;
+  letter-spacing:7px;
+  text-transform:uppercase;
+}
+
+.hero h1 span{color:var(--gold-light)}
+
+.hero p{
+  max-width:650px;
+  margin:25px auto 0;
+  color:var(--cream-light);
+  font-size:16px;
+  line-height:1.8;
+}
+
+.gold-line{
+  width:70px;
+  height:2px;
+  background:var(--gold);
+  margin:30px auto;
+}
+
+.main-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:30px;
+  padding:15px 28px;
+  color:var(--white);
+  background:linear-gradient(135deg,#493229,#241713);
+  border:1px solid var(--gold);
+  border-radius:4px;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  transition:.3s;
+}
+
+.main-button:hover{
+  color:var(--gold-light);
+  border-color:var(--gold-light);
+  transform:translateY(-3px);
+  box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+.catalog{
+  width:min(1200px,100%);
+  margin:auto;
+  padding:70px 20px;
+}
+
+.section-title{
+  text-align:center;
+  color:var(--white);
+  font-size:clamp(30px,5vw,48px);
+  font-weight:900;
+  letter-spacing:5px;
+}
+
+.section-subtitle{
+  text-align:center;
+  color:var(--cream-light);
+  font-size:15px;
+  margin-top:12px;
+}
+
+.catalog-box{
+  margin-top:40px;
+  padding:20px;
+  background:rgba(25,17,15,.94);
+  border:1px solid var(--border);
+  border-radius:4px;
+  box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+
+.catalog-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.product{
+  position:relative;
+  overflow:hidden;
+  padding:7px;
+  background:var(--black);
+  border:1px solid rgba(184,149,85,.45);
+  border-radius:4px;
+  transition:.3s ease;
+}
+
+.product:hover{
+  transform:translateY(-5px);
+  border-color:var(--gold-light);
+  box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+.product img{
+  display:block;
+  width:100%;
+  height:430px;
+  object-fit:cover;
+  border-radius:2px;
+  background:#30221D;
+  transition:transform .4s ease;
+}
+
+.product:hover img{transform:scale(1.025)}
+
+.product-number{
+  position:absolute;
+  top:16px;
+  left:16px;
+  width:32px;
+  height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--white);
+  background:rgba(25,17,15,.9);
+  border:1px solid var(--gold);
+  border-radius:50%;
+  font-size:12px;
+  font-weight:800;
+}.about{
+  width:min(1000px,100%);
+  margin:auto;
+  padding:80px 20px;
+  text-align:center;
+}
+
+.about h2{
+  font-size:clamp(30px,5vw,45px);
+  letter-spacing:4px;
+}
+
+.about p{
+  max-width:700px;
+  margin:25px auto;
+  color:var(--cream-light);
+  line-height:1.8;
+}
+
+footer{
+  margin-top:50px;
+  padding:45px 20px;
+  text-align:center;
+  background:rgba(25,17,15,.96);
+  border-top:1px solid var(--border);
+}
+
+footer .logo{font-size:20px}
+
+footer p{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:15px;
+}
+
+@media(max-width:800px){
+  .nav-links{display:none}
+  .hero{padding:70px 15px}
+  .hero h1{font-size:45px;letter-spacing:4px}
+  .catalog{padding:50px 12px}
+  .catalog-box{padding:10px}
+  .catalog-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:9px;
+  }
+  .product{padding:5px}
+  .product img{height:270px}
+  .product-number{
+    top:12px;
+    left:12px;
+    width:28px;
+    height:28px;
+  }
+}
+
+@media(max-width:420px){
+  .catalog-grid{gap:7px}
+  .product img{height:230px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">
+      65 Street <span>Shop</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О магазине</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-small">65 STREET SHOP</div>
+
+  <h1>
+    ТВОЙ <span>СТИЛЬ</span>
+  </h1>
+
+  <div class="gold-line"></div>
+
+  <p>
+    Современная одежда для тех,
+    кто ценит стиль, качество
+    и индивидуальность.
+  </p>
+
+  <a href="#catalog" class="main-button">
+    СМОТРЕТЬ КАТАЛОГ
+  </a>
+</section>
+
+<section class="catalog" id="catalog">
+
+  <h2 class="section-title">КАТАЛОГ</h2>
+
+  <p class="section-subtitle">
+    Выбери свой вариант
+  </p>
+
+  <div class="gold-line"></div>
+
+  <div class="catalog-box">
+    <div class="catalog-grid">
+
+      <div class="product">
+        <span class="product-number">01</span>
+        <img src="image/photo(1).jpg" alt="65 Street товар 1" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">02</span>
+        <img src="image/photo(2).jpg" alt="65 Street товар 2" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">03</span>
+        <img src="image/photo(3).jpg" alt="65 Street товар 3" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">04</span>
+        <img src="image/photo(4).jpg" alt="65 Street товар 4" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">05</span>
+        <img src="image/photo(5).jpg" alt="65 Street товар 5" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">06</span>
+        <img src="image/photo(6).jpg" alt="65 Street товар 6" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">07</span>
+        <img src="image/photo(7).jpg" alt="65 Street товар 7" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">08</span>
+        <img src="image/photo(8).jpg" alt="65 Street товар 8" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">09</span>
+        <img src="image/photo(9).jpg" alt="65 Street товар 9" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">10</span>
+        <img src="image/photo(10).jpg" alt="65 Street товар 10" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">11</span>
+        <img src="image/photo(11).jpg" alt="65 Street товар 11" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">12</span>
+        <img src="image/photo(12).jpg" alt="65 Street товар 12" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">13</span>
+        <img src="image/photo(13).jpg" alt="65 Street товар 13" loading="lazy">
+      </div><div class="product">
+        <span class="product-number">14</span>
+        <img src="image/photo(14).jpg" alt="65 Street товар 14" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">15</span>
+        <img src="image/photo(15).jpg" alt="65 Street товар 15" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">16</span>
+        <img src="image/photo(16).jpg" alt="65 Street товар 16" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">17</span>
+        <img src="image/photo(17).jpg" alt="65 Street товар 17" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">18</span>
+        <img src="image/photo(18).jpg" alt="65 Street товар 18" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">19</span>
+        <img src="image/photo(19).jpg" alt="65 Street товар 19" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">20</span>
+        <img src="image/photo(20).jpg" alt="65 Street товар 20" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">21</span>
+        <img src="image/photo(21).jpg" alt="65 Street товар 21" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">22</span>
+        <img src="image/photo(22).jpg" alt="65 Street товар 22" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">23</span>
+        <img src="image/photo(23).jpg" alt="65 Street товар 23" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">24</span>
+        <img src="image/photo(24).jpg" alt="65 Street товар 24" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">25</span>
+        <img src="image/photo(25).jpg" alt="65 Street товар 25" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">26</span>
+        <img src="image/photo(26).jpg" alt="65 Street товар 26" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">27</span>
+        <img src="image/photo(27).jpg" alt="65 Street товар 27" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">28</span>
+        <img src="image/photo(28).jpg" alt="65 Street товар 28" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">29</span>
+        <img src="image/photo(29).jpg" alt="65 Street товар 29" loading="lazy">
+      </div>
+
+      <div class="product">
+        <span class="product-number">30</span>
+        <img src="image/photo(30).jpg" alt="65 Street товар 30" loading="lazy">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+
+  <h2>65 STREET SHOP</h2>
+
+  <div class="gold-line"></div>
+
+  <p>
+    Мы создаём пространство,
+    где современная одежда
+    встречается с индивидуальным стилем.
+
+    Выбирай вещи, собирай свой образ
+    и оставайся собой.
+  </p>
+
+</section>
+
+<footer>
+
+  <div class="logo">
+    65 Street <span>Shop</span>
+  </div>
+
+  <p>
+    Современная одежда • 65 Street Shop
+  </p>
+
+</footer>
+
+</body>
+</html>
